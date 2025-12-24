@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas for Noni</title>
+    <style>
+        body { margin: 0; background: #050505; color: white; text-align: center; font-family: 'Arial', sans-serif; overflow: hidden; }
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; position: relative; z-index: 10; }
+        .tree { font-size: 80px; margin-bottom: 20px; text-shadow: 0 0 20px #fff; }
+        h1 { font-size: 2.5em; margin: 10px; color: #ff4d4d; text-shadow: 2px 2px 4px #000; }
+        .btn-play { background: #2ecc71; color: white; border: none; padding: 15px 40px; border-radius: 50px; font-size: 20px; cursor: pointer; transition: 0.3s; box-shadow: 0 0 15px #2ecc71; }
+        .btn-play:hover { transform: scale(1.1); background: #27ae60; }
+        /* Snow Effect */
+        .snow { position: absolute; color: #fff; top: -20px; animation: fall linear infinite; z-index: 1; }
+        @keyframes fall { to { transform: translateY(105vh); } }
+    </style>
+</head>
+<body>
+    <div class="container" id="main">
+        <div class="tree">🎄</div>
+        <h1>Merry Christmas, Noni! ❄️</h1>
+        <p>I have a special video for you...</p>
+        <button class="btn-play" onclick="startSurprise()">Play Surprise 🎁</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('bgMusic').play();
+            // Yahan hum video ko full screen par la sakte hain
+            alert("Starting your surprise video! 🎅✨");
+            // Agar aapke paas YouTube video hai toh uska link yahan niche replace karein
+            window.location.href = "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"; 
+        }
+
+        // Snowflakes animation
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.classList.add('snow');
+            flake.innerHTML = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flake.style.opacity = Math.random();
+            document.body.appendChild(flake);
+            setTimeout(() => flake.remove(), 5000);
+        }
+        setInterval(createSnowflake, 150);
+    </script>
+</body>
+</html>
